@@ -4,10 +4,10 @@ A step's `env:` block grants more secrets than the step actually uses. Each extr
 
 ## Remediation
 
-Remove every secret the step doesn't actually consume. Move runtime-only secrets (database URLs, payment keys) to a runtime secrets manager — they don't belong in CI.
+Remove every secret the step doesn't actually consume. Move runtime-only secrets (database URLs, payment keys) to a runtime secrets manager. They don't belong in CI.
 
 ```yaml
-# Before — 6 secrets exposed to one deploy script
+# Before: 6 secrets exposed to one deploy script
 - run: ./scripts/deploy.sh
   env:
     NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -17,7 +17,7 @@ Remove every secret the step doesn't actually consume. Move runtime-only secrets
     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
-# After — only the secret the publish step needs
+# After: only the secret the publish step needs
 - run: ./scripts/deploy.sh
   env:
     NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

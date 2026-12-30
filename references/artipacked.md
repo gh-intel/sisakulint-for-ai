@@ -10,7 +10,7 @@
     persist-credentials: false
 ```
 
-Add it on every checkout, even in jobs that don't appear to need it — the protection is cheap and the boundary is hard to maintain otherwise. If a later step genuinely needs the token, pass it explicitly via `env: GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` so the grant is visible at the call site.
+Add it on every checkout, even in jobs that don't appear to need it. The protection is cheap and the boundary is hard to maintain otherwise. If a later step genuinely needs the token, pass it explicitly via `env: GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` so the grant is visible at the call site.
 
 ## Why `-fix` does not handle this
 
