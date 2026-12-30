@@ -7,7 +7,7 @@ An AI agent workflow grants tools (`Bash`, `Edit`, `Write`, `mcp__github__push_f
 Restrict `allowed_tools` to read-only or proposal-only operations. Force every mutation to go through a human-approved PR.
 
 ```yaml
-# Before — agent can push directly, run shell commands
+# Before: agent can push directly, run shell commands
 allowed_tools: |
   Bash
   Edit
@@ -15,7 +15,7 @@ allowed_tools: |
   mcp__github__push_files
   mcp__github__delete_file
 
-# After — agent can read and propose, humans approve
+# After: agent can read and propose, humans approve
 allowed_tools: |
   Read
   Glob
@@ -23,7 +23,7 @@ allowed_tools: |
   mcp__github__create_pull_request
 ```
 
-`Bash` is the most dangerous grant — once the agent can execute shell, it can read every secret in the runner environment and exfiltrate via any network call. Don't grant `Bash` to agents triggered by untrusted input.
+`Bash` is the most dangerous grant: once the agent can execute shell, it can read every secret in the runner environment and exfiltrate via any network call. Don't grant `Bash` to agents triggered by untrusted input.
 
 ## Defense in depth
 

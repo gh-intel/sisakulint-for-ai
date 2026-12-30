@@ -1,7 +1,7 @@
 ---
 name: sisakulint
 description: >
-  Scan and harden GitHub Actions workflows — pin actions to full commit SHAs,
+  Scan and harden GitHub Actions workflows: pin actions to full commit SHAs,
   detect expression injection vulnerabilities, enforce credential hygiene,
   and set up Dependabot for actions updates. Use this skill when the user has
   GitHub Actions workflow files and wants to improve their CI/CD security posture,
@@ -18,7 +18,7 @@ Static security linter for GitHub Actions workflows with auto-fix support.
 
 1. Run `sisakulint`. If not found, install with `go install github.com/gh-intel/sisakulint/cmd/sisakulint@v0.2.9`
 2. Review findings, then apply auto-fix: `sisakulint -fix on`
-3. Apply manual remediations for rules that auto-fix cannot handle — open the per-rule reference linked from the table below.
+3. Apply manual remediations for rules that auto-fix cannot handle. Open the per-rule reference linked from the table below.
 4. Validate: re-run `sisakulint` and confirm zero findings
 5. If findings remain, fix and re-run until all rules pass
 
@@ -30,8 +30,8 @@ For remote repos: `sisakulint -remote owner/repo` to scan, then clone locally fo
 - **artipacked is never auto-fixed**: The `-fix` flag does not add `persist-credentials: false`. Always check `actions/checkout` steps manually after auto-fix.
 - **`go install` requires Go 1.23+**: Older Go versions fail silently or produce incompatible binaries.
 - **Monorepo path filters**: When workflows use `paths:` filters, `sisakulint -remote` may miss files outside the default branch tree. Clone and run locally for full coverage.
-- **`-remote` trust boundary**: `sisakulint -remote` only performs static analysis and outputs rule IDs, line numbers, and messages — it never imports or executes external YAML. Scanning private repos requires `GITHUB_TOKEN`; keep the token scope minimal.
-- **Step-level timeout-minutes is intentional**: `sisakulint` flags `missing-timeout-minutes` on individual steps even when the job has `timeout-minutes` set. This is **not a false positive** — a single step can consume the entire job timeout, blocking subsequent steps. Step-level timeouts are a defense-in-depth measure. Apply them.
+- **`-remote` trust boundary**: `sisakulint -remote` only performs static analysis and outputs rule IDs, line numbers, and messages. It never imports or executes external YAML. Scanning private repos requires `GITHUB_TOKEN`; keep the token scope minimal.
+- **Step-level timeout-minutes is intentional**: `sisakulint` flags `missing-timeout-minutes` on individual steps even when the job has `timeout-minutes` set. This is **not a false positive**: a single step can consume the entire job timeout, blocking subsequent steps. Step-level timeouts are a defense-in-depth measure. Apply them.
 - **AI rules partial coverage**: `sisakulint` reliably detects `ai-action-prompt-injection` but may not fire `ai-action-unrestricted-trigger` or `ai-action-excessive-tools` in all cases. After auto-fix, manually review AI agent workflows for these two patterns.
 
 ## Rules

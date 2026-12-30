@@ -4,8 +4,8 @@ GitHub Actions cache can be poisoned by an attacker who gains write access to it
 
 ## When it fires
 
-1. **Cache eviction risk** — A `cache: <pm>` shortcut on `setup-node` / `setup-python` / etc., or a `actions/cache` step that runs on `pull_request` from forks or on workflows with `pull_request_target`, where the cache key is shared with `push`/`main` jobs.
-2. **Cache hierarchy exploitation** — A workflow restores a cache that may have been written by a less-trusted workflow (e.g. preview/build job on PRs writes to a key that the deploy/release job reads).
+1. **Cache eviction risk**: A `cache: <pm>` shortcut on `setup-node` / `setup-python` / etc., or a `actions/cache` step that runs on `pull_request` from forks or on workflows with `pull_request_target`, where the cache key is shared with `push`/`main` jobs.
+2. **Cache hierarchy exploitation**: A workflow restores a cache that may have been written by a less-trusted workflow (e.g. preview/build job on PRs writes to a key that the deploy/release job reads).
 
 ## Remediation
 
@@ -14,13 +14,13 @@ GitHub Actions cache can be poisoned by an attacker who gains write access to it
 The simplest fix on monorepos with parallel install jobs is to remove `cache: <pm>` entirely:
 
 ```yaml
-# Before — cache: pnpm shared across PR + main jobs
+# Before: cache: pnpm shared across PR + main jobs
 - uses: actions/setup-node@<sha>
   with:
     node-version: 22
     cache: pnpm
 
-# After — install runs from scratch; no cache surface
+# After: install runs from scratch; no cache surface
 - uses: actions/setup-node@<sha>
   with:
     node-version: 22
@@ -49,4 +49,4 @@ For builds that must use the cache, put the cache-producing step in a workflow t
 
 ## Why removing `cache:` is acceptable on small repos
 
-Monorepos with multiple `pnpm install` jobs see real time cost from removing cache; single-package repos rarely notice. If CI runtime is fine without the cache, take that path — the alternatives (key scoping, workflow split) add complexity that outweighs the savings.
+Monorepos with multiple `pnpm install` jobs see real time cost from removing cache; single-package repos rarely notice. If CI runtime is fine without the cache, take that path. The alternatives (key scoping, workflow split) add complexity that outweighs the savings.

@@ -1,6 +1,6 @@
 # ai-action-unrestricted-trigger
 
-An AI agent workflow (e.g. Claude Code Action) is triggered by `issue_comment`, `issues`, or `pull_request_target` without any check on who initiated the event. Any GitHub user — including outside contributors and random drive-by accounts — can invoke the agent, consume the org's API budget, and steer it with prompt content.
+An AI agent workflow (e.g. Claude Code Action) is triggered by `issue_comment`, `issues`, or `pull_request_target` without any check on who initiated the event. Any GitHub user, including outside contributors, can invoke the agent, consume the org's API budget, and steer it with prompt content.
 
 ## Remediation
 

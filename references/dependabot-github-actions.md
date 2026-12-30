@@ -15,7 +15,7 @@ updates:
       interval: weekly
 ```
 
-For monorepos with workflows in subdirectories, add a separate `updates:` entry per directory — Dependabot does not recurse.
+For monorepos with workflows in subdirectories, add a separate `updates:` entry per directory. Dependabot does not recurse.
 
 ## Pairing with auto-merge
 
@@ -38,4 +38,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-Use `github.event.pull_request.user.login`, not `github.actor` — the `bot-conditions` rule flags `github.actor == 'dependabot[bot]'` because `github.actor` can be spoofed in certain re-run scenarios.
+Use `github.event.pull_request.user.login`, not `github.actor`. The `bot-conditions` rule flags `github.actor == 'dependabot[bot]'` because `github.actor` can be spoofed in certain re-run scenarios.
